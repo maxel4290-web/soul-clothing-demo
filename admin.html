@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Soul Clothing · Tallas y stock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--ink:#ecebe6;--dim:#8a8984;--line:#2a2a28}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Share Tech Mono",monospace}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;letter-spacing:.04em;margin:0 0 6px}
+p{color:var(--dim);margin:0 0 20px}
+.row{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;border-top:1px solid var(--line);padding:14px 0}
+.row img{width:64px;height:84px;object-fit:contain;background:#141414}
+.row b{font-weight:400;display:block;margin-bottom:8px}
+.sz{display:flex;flex-wrap:wrap;gap:8px}
+.sz label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--dim)}
+.sz input{width:58px;background:#141414;border:1px solid var(--line);color:var(--ink);font:inherit;padding:6px;text-align:center}
+.sz input:focus{outline:1px solid var(--ink)}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;background:var(--ink);color:#0a0a0a;border:0;padding:10px 16px;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+small{color:var(--dim)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Tallas y stock · Civil Régime</h1>
+  <p>Escribe cuántas piezas tienes de cada talla. Deja vacío lo que no manejas y pon 0 si se agotó. Al terminar toca «Descargar stock.js» y mándalo para subirlo a la página.</p>
+  <div id="list"></div>
+  <div class="bar">
+    <button id="dl">Descargar stock.js</button>
+    <button class="ghost" id="cp">Copiar texto</button>
+    <small id="msg"></small>
+  </div>
+</main>
+<script src="stock.js"></script>
+<script>
+const SIZES=['XS','S','M','L','XL','XXL'];
+const P=[['alien-gris','Alien'],['aliens-azul','Aliens'],['predator','Predator'],['calabaza','Halloween II'],['it-logo','IT · Pennywise'],['it-sombra','IT · Don’t Die Wondering'],['sudadera-batman','Sudadera Absolute Batman'],['chamarra-venom','Chamarra varsity Venom'],['kane','Kane'],['penta','Penta'],['luchadores','Luchadores'],['luchador-verde','Luchador verde'],['mascara-colores','Máscara tricolor'],['leatherface','Leatherface'],['logo-gotico','Logo gótico'],['wolves-escudo','Wolves']];
+const S=window.STOCK||{};
+const list=document.getElementById('list');
+P.forEach(([id,n])=>{
+  const t=S[id]||{};
+  const d=document.createElement('div');d.className='row';
+  d.innerHTML=`<img src="img/civil/${id}.webp" alt=""><div><b>${n}</b><div class="sz">${SIZES.map(z=>`<label>${z}<input type="number" min="0" inputmode="numeric" data-id="${id}" data-z="${z}" value="${t[z]??''}"></label>`).join('')}</div></div>`;
+  list.appendChild(d);
+});
+function build(){
+  const o={};P.forEach(([id])=>o[id]={});
+  document.querySelectorAll('.sz input').forEach(i=>{if(i.value!=='')o[i.dataset.id][i.dataset.z]=Math.max(0,parseInt(i.value,10)||0)});
+  return '/* Tallas y stock de Civil Régime. Lo edita el cliente con admin.html.\n   tallas vacío = «tallas por confirmar». Número = piezas disponibles; 0 = agotada. */\nwindow.STOCK='+JSON.stringify(o,null,1)+';\n';
+}
+const msg=t=>{document.getElementById('msg').textContent=t};
+document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([build()],{type:'text/javascript'}));a.download='stock.js';a.click();msg('Listo: stock.js descargado.')};
+document.getElementById('cp').onclick=()=>navigator.clipboard.writeText(build()).then(()=>msg('Texto copiado.'));
+</script>
+</body>
+</html>

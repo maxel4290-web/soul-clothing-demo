@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soul Clothing · Streetwear original en CDMX</title>
+<meta name="description" content="Soul Clothing: playeras oversize, sudaderas y cargos de Civil Régime, DarcSport y YoungLA. Arma tu outfit, entregas en CDMX y envíos a todo el mundo.">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="img/logo-s.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --ink:#ecebe6; --dim:#8a8a86; --line:rgba(236,235,230,.14); --line2:rgba(236,235,230,.32);
+  --acc:#e8e3d6; --red:#c8202b;
+  --pad:clamp(18px,3.4vw,48px);
+  --f:'Share Tech Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:clip;text-transform:uppercase;letter-spacing:.04em;font-size:14px;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-transform:inherit;letter-spacing:inherit}
+img{display:block;max-width:100%}
+#grid{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:linear-gradient(#050505 30%,rgba(5,5,5,0))}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:14px;font-size:clamp(17px,1.6vw,22px);letter-spacing:.2em;line-height:1}
+.brand svg{width:clamp(36px,3vw,44px);height:clamp(50px,4.2vw,62px);color:var(--ink);flex:none}
+.foot .brand{font-size:24px}.foot .brand svg{width:48px;height:66px}
+#bglogo{position:fixed;left:50%;top:50%;width:min(70vw,620px);aspect-ratio:589/818;transform:translate(-50%,-50%);z-index:0;pointer-events:none;background:var(--ink);-webkit-mask:url(img/logo-s.svg) center/contain no-repeat;mask:url(img/logo-s.svg) center/contain no-repeat;filter:blur(6px);opacity:0;transition:opacity .2s linear}
+.nav ul{display:flex;gap:clamp(16px,3vw,40px);list-style:none;font-size:12px}
+.nav ul a,.cart{position:relative;padding:4px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--ink);transition:right .3s}
+.nav ul a:hover::after{right:0}
+.cart{font-size:12px}
+.cart b{font-weight:400;color:var(--acc)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:14px;border:1px solid var(--line2);padding:12px 18px;font-size:12px;transition:background .2s,color .2s,transform .1s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:active{transform:translateY(1px)}
+.btn .ar{transition:transform .2s}
+.btn:hover .ar{transform:translateX(4px)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+
+/* corner brackets */
+.brk{position:relative;padding:10px 14px}
+.brk::before,.brk::after{content:"";position:absolute;width:8px;height:8px;border-color:var(--line2);border-style:solid}
+.brk::before{left:0;top:0;border-width:1px 0 0 1px}
+.brk::after{right:0;bottom:0;border-width:0 1px 1px 0}
+
+/* HERO / CLOSET */
+.hero{min-height:100svh;padding-top:84px;overflow-x:clip;display:grid;grid-template-columns:1fr minmax(320px,560px) 1fr;align-items:center;gap:0 var(--pad)}
+.side{display:flex;flex-direction:column;gap:22px;font-size:12px;color:var(--dim);z-index:3}
+.side.r{text-align:right;align-items:flex-end}
+.side h1{font-weight:400;color:var(--ink);font-size:clamp(28px,3.1vw,48px);line-height:1.02;letter-spacing:.02em}
+.side .k{color:var(--ink)}
+.pick{width:100%;max-width:300px;display:grid;gap:10px}
+.pick .row{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;border:1px solid var(--line);padding:10px;transition:border-color .3s}
+.pick .row.flash{border-color:var(--ink)}
+.pick .row span{font-size:10px;color:var(--dim)}
+.pick .row strong{font-weight:400;color:var(--ink);font-size:13px;display:block}
+.pick .row em{font-style:normal;font-size:10px;color:var(--dim)}
+.side.r .pick .row{text-align:left}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+
+.stage{position:relative;height:min(86svh,900px);width:100%;user-select:none}
+.model{position:absolute;left:50%;top:50%;height:94%;aspect-ratio:2/3;transform:translate(-50%,-50%);z-index:20;pointer-events:none}
+.model img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .45s}
+.model img.in{animation:reveal .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0);filter:brightness(2.2) saturate(0)}to{clip-path:inset(0 0 0 0);filter:none}}
+.model img.inb{animation:revealb .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes revealb{from{clip-path:inset(100% 0 0 0);filter:brightness(2.2) saturate(0)}to{clip-path:inset(0 0 0 0);filter:none}}
+.scan{position:absolute;left:8%;right:8%;height:2px;background:var(--ink);box-shadow:0 0 18px 4px rgba(236,235,230,.55);z-index:40;opacity:0;pointer-events:none}
+.scan.go{animation:scan .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes scan{0%{opacity:0;transform:translateY(0)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(var(--d))}}
+.floor{position:absolute;left:50%;bottom:2%;width:62%;height:40px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(236,235,230,.16),transparent 70%);z-index:1}
+.ring{position:absolute;left:50%;border:1px dashed rgba(236,235,230,.13);border-radius:50%;transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.piece{position:absolute;left:0;top:0;width:var(--s,120px);aspect-ratio:3/4;display:grid;place-items:center;will-change:transform}
+.piece img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6));transition:transform .25s}
+.piece:hover img{transform:scale(1.08)}
+.piece::after{content:attr(data-n);position:absolute;top:-2px;left:-2px;font-size:9px;color:var(--dim)}
+.piece.on::before{content:"";position:absolute;inset:-6px;border:1px solid var(--ink);clip-path:polygon(0 0,22% 0,22% 2px,2px 2px,2px 22%,0 22%,0 0,100% 0,100% 22%,calc(100% - 2px) 22%,calc(100% - 2px) 2px,78% 2px,78% 0,100% 0,100% 100%,78% 100%,78% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 78%,100% 78%,100% 100%,0 100%,0 78%,2px 78%,2px calc(100% - 2px),22% calc(100% - 2px),22% 100%,0 100%)}
+.fly{position:absolute;z-index:60;pointer-events:none;transition:transform .7s cubic-bezier(.6,0,.3,1),opacity .7s}
+.hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font-size:10px;color:var(--dim);z-index:30;white-space:nowrap}
+.pause{position:absolute;right:0;top:12px;font-size:10px;color:var(--dim);z-index:30;padding:6px}
+.pause:hover{color:var(--ink)}
+
+/* sections */
+section.s{min-height:100svh;padding-top:120px;padding-bottom:90px;display:flex;flex-direction:column;justify-content:center}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:48px}
+.head h2{font-weight:400;font-size:clamp(40px,6.4vw,96px);line-height:.95;letter-spacing:.02em}
+.head p{max-width:340px;color:var(--dim);font-size:12px}
+
+/* drop cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:12px;background:rgba(5,5,5,.6);transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card .top{display:flex;justify-content:space-between;font-size:10px;color:var(--dim)}
+.card .top button{font-size:16px;line-height:1;color:var(--ink)}
+.card h3{font-weight:400;font-size:15px;line-height:1.15;min-height:2.3em}
+.card .ph{aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.card .ph img{max-height:92%;width:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph img{transform:scale(1.04) translateY(-4px)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{border:1px solid var(--line);padding:4px 7px;font-size:9px;color:var(--dim)}
+.card .try{border:1px solid var(--line2);padding:9px 10px;font-size:10px;display:flex;justify-content:space-between;transition:background .2s,color .2s}
+.card .try:hover{background:var(--ink);color:var(--bg)}
+
+/* civil régime */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{border:1px solid var(--line);padding:8px 12px;font-size:11px;color:var(--dim);transition:border-color .2s,color .2s,background .2s}
+.chip:hover{border-color:var(--line2);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cc{border:1px solid var(--line);background:rgba(14,14,14,.75);text-align:left;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.cc:hover{border-color:var(--line2);transform:translateY(-2px)}
+.cc .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,rgba(236,235,230,.08),transparent 70%)}
+.cc .ph img{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;transform:translateX(-50%);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.cc .ph img.g{height:auto;width:84%;bottom:auto;top:50%;transform:translate(-50%,-50%) scale(.96);opacity:0}
+.cc:hover .ph img.m{opacity:0}
+.cc:hover .ph img.g{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cc .meta{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-top:1px solid var(--line);font-size:11px}
+.cc .meta b{font-weight:400}
+.cc .meta span{color:var(--dim);white-space:nowrap}
+.cc[hidden]{display:none}
+.civnote{margin-top:18px;font-size:10px;color:var(--dim)}
+
+/* ficha */
+dialog.pd{margin:auto;width:min(1080px,94vw);max-height:92svh;background:#0b0b0b;color:var(--ink);border:1px solid var(--line2);padding:0;overflow:auto}
+dialog.pd::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
+.pd-in{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(680px,88svh)}
+.pd-pic{position:relative;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.pd-big{position:relative;flex:1;min-height:420px;background:radial-gradient(ellipse at 50% 70%,rgba(236,235,230,.09),transparent 70%)}
+.pd-big img,.pd-big video{position:absolute;inset:4% 6%;width:88%;height:92%;object-fit:contain;animation:fade .4s}
+.pd-big video{background:transparent}
+.pd-th button{position:relative}
+.pd-th .vb{position:absolute;inset:auto 4px 4px auto;font-size:9px;background:var(--ink);color:#0a0a0a;padding:1px 4px}
+.cc .vt{position:absolute;left:8px;top:8px;z-index:2;font-size:10px;letter-spacing:.06em;border:1px solid var(--line);background:rgba(10,10,10,.7);padding:3px 6px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.pd-th{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.pd-th button{width:64px;height:76px;border:1px solid var(--line);padding:4px;display:grid;place-items:center}
+.pd-th button[aria-pressed="true"]{border-color:var(--ink)}
+.pd-th img{width:100%;height:100%;object-fit:contain;display:block}
+.pd-th button{overflow:hidden;display:block}
+.pd-side{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:18px}
+.pd-x{position:absolute;right:12px;top:10px;font-size:12px;color:var(--dim);padding:6px;z-index:2}
+.pd-x:hover{color:var(--ink)}
+.pd-side h3{font-weight:400;font-size:clamp(26px,3vw,40px);line-height:1}
+.pd-side .sz{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;color:var(--dim)}
+.pd-side .sz b{font-weight:400;border:1px solid var(--ink);color:var(--ink);padding:6px 12px}
+.pd-side .sz i{font-style:normal;border:1px solid var(--line);padding:6px 12px;color:var(--dim)}
+.pd-side .sz button{border:1px solid var(--line);padding:6px 12px;color:var(--ink);font:inherit}
+.pd-side .sz button[aria-pressed="true"]{background:var(--ink);color:#0a0a0a;border-color:var(--ink)}
+.pd-side .sz button:disabled{text-decoration:line-through;color:#4a4a48;cursor:not-allowed}
+.pd-side .stk{font-size:11px;color:var(--dim);margin:-4px 0 0}
+.pd-side .sz s{border:1px solid var(--line);padding:6px 12px;text-decoration:line-through;color:#4a4a48}
+.pd-side p{font-size:12px;color:var(--dim);text-transform:none;letter-spacing:.02em}
+.pd-side .acts{margin-top:auto}
+.lnk{font-size:11px;border-bottom:1px solid var(--line2);align-self:flex-start;padding-bottom:2px}
+.lnk:hover{border-color:var(--ink)}
+/* cuestionario de talla */
+.qz{border:1px solid var(--line);padding:16px;display:grid;gap:14px}
+.qz[hidden]{display:none}
+.qz .bar{height:2px;background:var(--line)}.qz .bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.qz .st{font-size:10px;color:var(--dim);display:flex;justify-content:space-between}
+.qz h4{font-weight:400;font-size:15px}
+.qz .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qz .opts button{border:1px solid var(--line);padding:12px 6px;font-size:11px;display:grid;gap:8px;justify-items:center;transition:border-color .2s,background .2s,color .2s}
+.qz .opts button:hover{border-color:var(--ink)}
+.qz .opts button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.qz .opts svg{width:34px;height:34px}
+.qz .num{display:flex;align-items:center;gap:14px}
+.qz input[type=range]{flex:1;accent-color:var(--ink)}
+.qz .num output{font-size:22px;min-width:110px;text-align:right}
+.qz .nav2{display:flex;justify-content:space-between}
+.qz .res{display:grid;gap:10px}
+.qz .res .big{font-size:40px;line-height:1}
+.qz .res .ok{border:1px solid var(--line2);padding:10px;font-size:12px;text-transform:none;letter-spacing:.02em}
+.qz .res small{font-size:10px;color:var(--dim);text-transform:none}
+
+/* brands */
+.brands{border-top:1px solid var(--line)}
+.brand-row{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:clamp(18px,3vw,34px) 0;transition:padding-left .35s}
+.brand-row:hover{padding-left:18px}
+.brand-row .n{font-size:11px;color:var(--dim)}
+.brand-row .b{font-size:clamp(38px,8vw,128px);line-height:.9}
+.brand-row .d{font-size:11px;color:var(--dim);text-align:right;max-width:240px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.stat{padding:clamp(20px,3vw,40px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px;min-height:240px;justify-content:space-between}
+.stat:last-child{border-right:0}
+.stat .v{font-size:clamp(44px,5.6vw,88px);line-height:1;white-space:nowrap}
+.stat .v small{font-size:.32em;color:var(--dim);margin-left:.3em}
+.stat .l{font-size:11px;color:var(--dim)}
+.team{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--pad);align-items:center;margin-top:48px}
+.team p{color:var(--dim);font-size:13px;max-width:460px;text-transform:none;letter-spacing:.02em}
+.team .acts{justify-content:flex-end}
+
+/* faq */
+.faqwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--pad);align-items:stretch}
+.faqart{position:relative;min-height:520px;overflow:hidden;border:1px solid var(--line)}
+.faqart img{position:absolute;left:50%;bottom:2%;height:96%;width:auto;max-width:none;transform:translateX(-50%)}
+.faq{display:grid;gap:10px}
+.q{display:grid;grid-template-columns:1fr 1.2fr;border:1px solid var(--line);min-height:92px}
+.q h3{font-weight:400;font-size:13px;padding:14px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.q h3 small{font-size:10px;color:var(--dim)}
+.q p{padding:14px;font-size:12px;color:var(--dim)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 36px}
+.foot{display:grid;grid-template-columns:1.2fr repeat(3,1fr) 1.6fr;gap:30px}
+.foot h4{font-weight:400;font-size:12px;margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px;font-size:11px;color:var(--dim)}
+.foot ul a:hover{color:var(--ink)}
+.sub{display:flex;border:1px solid var(--line2);margin-top:4px}
+.sub input{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:11px;padding:12px;text-transform:uppercase;min-width:0}
+.sub input:focus{outline:none}
+.sub button{padding:0 14px;border-left:1px solid var(--line2)}
+.sub button:hover{background:var(--ink);color:var(--bg)}
+.legal{margin-top:46px;display:flex;justify-content:space-between;font-size:10px;color:var(--dim);gap:20px;flex-wrap:wrap}
+
+[data-enter]{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+[data-enter].vis{opacity:1;transform:none}
+:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr 1fr;grid-template-areas:"st st" "l r";padding-bottom:40px}
+  .stage{grid-area:st;height:min(78svh,760px)}
+  .side.l{grid-area:l}.side.r{grid-area:r}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .cgrid{grid-template-columns:repeat(4,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .foot{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:720px){
+  .nav ul{display:none}
+  .nav{height:72px}.hero{padding-top:72px}
+  .brand{font-size:15px;letter-spacing:.14em;gap:10px}.brand svg{width:32px;height:44px}
+  #bglogo{width:82vw}
+  .hero{grid-template-columns:1fr;grid-template-areas:"st" "l" "r";gap:18px}
+  .side.r{text-align:left;align-items:flex-start}
+  .side h1{font-size:30px}
+  .stage{height:600px}
+  .pick{max-width:none}
+  .head{flex-direction:column;align-items:flex-start}
+  .cards{grid-template-columns:1fr 1fr;gap:10px}
+  .cgrid{grid-template-columns:1fr 1fr;gap:8px}
+  .cc .meta{flex-direction:column;gap:2px;font-size:10px}
+  .pd-in{grid-template-columns:1fr}
+  .pd-pic{border-right:0;border-bottom:1px solid var(--line)}
+  .pd-big{min-height:360px}
+  .qz .opts{grid-template-columns:1fr 1fr 1fr}
+  .card h3{font-size:12px}
+  .brand-row{grid-template-columns:40px 1fr}.brand-row .d{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{min-height:170px}
+  .team,.faqwrap{grid-template-columns:1fr}
+  .team .acts{justify-content:flex-start}
+  .faqart{min-height:380px}
+  .q{grid-template-columns:1fr}.q h3{border-right:0;border-bottom:1px solid var(--line)}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="grid" aria-hidden="true"></canvas>
+<div id="bglogo" aria-hidden="true"></div>
+
+<header>
+  <nav class="nav wrap" aria-label="Principal">
+    <a href="#top" class="brand" aria-label="Soul Clothing, inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span>SOUL CLOTHING</span></a>
+    <ul>
+      <li><a href="#closet">Clóset</a></li>
+      <li><a href="#civil">Civil Régime</a></li>
+      <li><a href="#drop">Drop</a></li>
+      <li><a href="#marcas">Marcas</a></li>
+      <li><a href="#info">Entregas</a></li>
+    </ul>
+    <a class="cart" href="#closet">Outfit [ <b id="cartN">2</b> ]</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO: clóset libre -->
+  <section class="hero wrap" id="closet" aria-label="Arma tu outfit">
+    <div class="side l" data-enter>
+      <span data-scramble>[ Streetwear original · CDMX ]</span>
+      <h1 data-scramble>Arma tu<br>outfit.<br>Pieza por<br>pieza.</h1>
+      <p>Toca una prenda de arriba y una de abajo. <span class="k">Las combinas como quieras.</span></p>
+      <div class="pick" aria-live="polite">
+        <div class="row" id="rowTop"><span>Arriba</span><div><strong id="nTop">—</strong><em id="bTop"></em></div></div>
+        <div class="row" id="rowBot"><span>Abajo</span><div><strong id="nBot">—</strong><em id="bBot"></em></div></div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="floor"></div>
+      <div class="ring" id="ringT"></div>
+      <div class="ring" id="ringB"></div>
+      <div class="model" id="model">
+        <img id="lBot" alt="" src="img/capa/bot-cargo-deslavado.webp">
+        <img id="lTop" alt="" src="img/capa/top-alien-negra.webp">
+      </div>
+      <div class="scan" id="scan"></div>
+      <button class="pause" id="pause" aria-pressed="false">[ Pausa ]</button>
+      <div class="hint">↻ Las prendas giran · tócalas para ponérselas</div>
+    </div>
+
+    <div class="side r" data-enter>
+      <span data-scramble>Civil Régime · DarcSport · YoungLA</span>
+      <p>Playeras oversize, sudaderas y cargos.<br><span class="k">Entregas en CDMX · Envíos a todo el mundo.</span></p>
+      <div class="acts">
+        <a class="btn solid" id="order" href="https://ig.me/m/soulclothing_777" target="_blank" rel="noopener">Pedir este outfit <span class="ar">→</span></a>
+        <button class="btn" id="shuffle">Al azar ↯</button>
+      </div>
+      <div class="brk" style="max-width:260px;font-size:11px">116 mil personas nos siguen en Instagram y TikTok</div>
+    </div>
+  </section>
+
+  <!-- CIVIL RÉGIME -->
+  <section class="s wrap" id="civil">
+    <div class="head">
+      <h2 data-scramble>Civil<br>Régime.</h2>
+      <p data-scramble>Ve cada pieza puesta, con su frente y espalda reales, y checa tu talla antes de pedir.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filtrar">
+      <button class="chip" aria-pressed="true" data-f="">Todo</button>
+      <button class="chip" aria-pressed="false" data-f="terror">Terror</button>
+      <button class="chip" aria-pressed="false" data-f="lucha">Lucha</button>
+      <button class="chip" aria-pressed="false" data-f="scifi">Alien y Predator</button>
+      <button class="chip" aria-pressed="false" data-f="abrigo">Sudadera y chamarra</button>
+      <button class="chip" aria-pressed="false" data-f="otras">Otras</button>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+  </section>
+
+  <!-- DROP -->
+  <section class="s wrap" id="drop">
+    <div class="head">
+      <h2 data-scramble>Drop.</h2>
+      <p data-scramble>Piezas reales de nuestro stock. Pruébalas en el modelo antes de pedir.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- MARCAS -->
+  <section class="s wrap" id="marcas">
+    <div class="head">
+      <h2 data-scramble>Marcas.</h2>
+      <p>Las que pides en DM, ahora en un solo lugar.</p>
+    </div>
+    <div class="brands">
+      <div class="brand-row"><span class="n">01</span><span class="b" data-scramble>Civil Régime</span><span class="d">Gráficos all-over · Alien, Jean Grey</span></div>
+      <div class="brand-row"><span class="n">02</span><span class="b" data-scramble>DarcSport</span><span class="d">Gym y calle</span></div>
+      <div class="brand-row"><span class="n">03</span><span class="b" data-scramble>YoungLA</span><span class="d">Oversize y básicos de gym</span></div>
+    </div>
+  </section>
+
+  <!-- SOUL TEAM -->
+  <section class="s wrap" id="team">
+    <div class="head">
+      <h2 data-scramble>Soul<br>team.</h2>
+      <p>La comunidad ya está. Ahora tiene su tienda.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="l">Instagram</span><span class="v" data-count="68.6" data-suf=" mil">0</span><span class="l">@soulclothing_777</span></div>
+      <div class="stat"><span class="l">TikTok</span><span class="v" data-count="47.9" data-suf=" mil">0</span><span class="l">Seguidores</span></div>
+      <div class="stat"><span class="l">Me gusta en TikTok</span><span class="v" data-count="669" data-suf=" mil">0</span><span class="l">Y contando</span></div>
+      <div class="stat"><span class="l">Video más visto</span><span class="v" data-count="2.5" data-suf=" M">0</span><span class="l">Vistas</span></div>
+    </div>
+    <div class="team">
+      <p>No vendemos por Marketplace. Compra sólo aquí o en nuestras cuentas oficiales: @soulclothing_777 y la de respaldo @soulclothingrespaldo.</p>
+      <div class="acts"><a class="btn" href="https://www.instagram.com/soulclothing_777/" target="_blank" rel="noopener">Instagram <span class="ar">→</span></a><a class="btn" href="https://www.tiktok.com/@soulclothing_777" target="_blank" rel="noopener">TikTok <span class="ar">→</span></a></div>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section class="s wrap" id="info">
+    <div class="faqwrap">
+      <div class="faqart"><img src="img/capa/bot-cargo-deslavado.webp" alt=""><img src="img/capa/top-sudadera.webp" alt="Modelo con sudadera y cargo deslavados"></div>
+      <div>
+        <div class="head" style="margin-bottom:28px"><h2 data-scramble>Lo que<br>debes saber.</h2></div>
+        <div class="faq">
+          <div class="q"><h3>¿Entregan en CDMX?<small>01</small></h3><p>Sí. Hacemos entregas en Ciudad de México.</p></div>
+          <div class="q"><h3>¿Envían fuera?<small>02</small></h3><p>Sí, enviamos a todo México y a todo el mundo.</p></div>
+          <div class="q"><h3>¿Cómo pido?<small>03</small></h3><p>Arma tu outfit arriba y toca «Pedir este outfit». Te llega directo a nuestro DM con las piezas.</p></div>
+          <div class="q"><h3>¿Qué tallas hay?<small>04</small></h3><p>Cada pieza muestra las tallas que hay en stock. Toca «¿Cuál es mi talla?» y te decimos cuál te conviene.</p></div>
+          <div class="q"><h3>¿Venden en Marketplace?<small>05</small></h3><p>No. Sólo en nuestras cuentas oficiales.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a href="#top" class="brand"><svg aria-hidden="true"><use href="#logo"/></svg><span>SOUL CLOTHING</span></a></div>
+      <div><h4>Tienda</h4><ul><li><a href="#closet">Clóset</a></li><li><a href="#drop">Drop</a></li><li><a href="#marcas">Marcas</a></li></ul></div>
+      <div><h4>Ayuda</h4><ul><li><a href="#info">Entregas</a></li><li><a href="#info">Envíos</a></li><li><a href="#info">Tallas</a></li></ul></div>
+      <div><h4>Redes</h4><ul><li><a href="https://www.instagram.com/soulclothing_777/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@soulclothing_777" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+      <div><h4>Entérate del próximo drop</h4><form class="sub" onsubmit="event.preventDefault();this.querySelector('input').value='¡Listo!'"><label class="sr" for="em">Correo</label><input id="em" type="email" placeholder="Tu correo" required><button aria-label="Suscribirme">→</button></form></div>
+    </div>
+    <div class="legal"><span>© 2026 Soul Clothing · CDMX</span><span>Modelo e imágenes de prenda generados con IA a partir de fotos reales del stock</span></div>
+  </div>
+</footer>
+
+<dialog class="pd" id="pd" aria-labelledby="pdName">
+  <div class="pd-in">
+    <div class="pd-pic">
+      <div class="pd-big"><img id="pdImg" alt=""><video id="pdVid" muted loop playsinline preload="none" hidden></video></div>
+      <div class="pd-th" id="pdTh"></div>
+    </div>
+    <div class="pd-side">
+      <button class="pd-x" id="pdX" aria-label="Cerrar">[ Cerrar ]</button>
+      <span style="font-size:11px;color:var(--dim)">Civil Régime · <span id="pdCat"></span></span>
+      <h3 id="pdName"></h3>
+      <div class="sz" id="pdSz"></div><p class="stk" id="pdStk"></p>
+      <p>Corte oversize. Foto de la pieza real del stock; el modelo y su video están hechos con IA para que veas cómo cae. Las vistas de frente y espalda son de la pieza real.</p>
+      <button class="lnk" id="qzOpen">¿Cuál es mi talla? →</button>
+      <div class="qz" id="qz" hidden></div>
+      <div class="acts">
+        <a class="btn solid" id="pdOrder" target="_blank" rel="noopener">Pedir por DM <span class="ar">→</span></a>
+        <button class="btn" id="pdTry">Combinar en el clóset</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 589 818"></symbol></svg>
+
+<script src="stock.js"></script>
+<script>
+const TOPS=[
+ {id:'alien-negra',n:'Playera Alien negra',b:'Civil Régime',tags:['Civil Régime','Oversize']},
+ {id:'alien-rosa',n:'Playera Alien rosa',b:'Civil Régime',tags:['Civil Régime','Oversize']},
+ {id:'jean-grey',n:'Playera Jean Grey',b:'Civil Régime',tags:['Civil Régime','Oversize']},
+ {id:'diablo',n:'Playera Diablo',b:'Gráfico all-over',tags:['Oversize','Deslavada']},
+ {id:'sudadera',n:'Sudadera deslavada con cierre',b:'Acid wash',tags:['Cierre','Acid wash']},
+];
+const BOTS=[
+ {id:'cargo-deslavado',n:'Cargo deslavado',b:'Acid wash',tags:['Baggy','Acid wash']},
+ {id:'jeans-negro',n:'Jeans baggy negro',b:'Mezclilla',tags:['Baggy','Mezclilla']},
+ {id:'cargo-camo',n:'Cargo camuflaje',b:'Camo',tags:['Baggy','Camo']},
+];
+/* Civil Régime. 16 piezas, cada una con frente y espalda confirmados por el cliente (2026-12-10). */
+const VIDS=['aliens-azul','it-sombra','leatherface','luchadores','sudadera-batman','calabaza','it-logo','kane','logo-gotico','luchador-verde','mascara-colores','penta','wolves-escudo'];
+const SIZES=['XS','S','M','L','XL','XXL'];
+const OVER={XS:104,S:112,M:118,L:124,XL:130,XXL:136}; /* pecho de la prenda oversize por talla, estimado: pendiente de medidas reales */
+const CIVIL=[
+ ['alien-gris','Alien','scifi',['alien-flamas']],
+ ['aliens-azul','Aliens','scifi',['aliens-rayos']],
+ ['predator','Predator','scifi',['predator-logo']],
+ ['calabaza','Halloween II','terror',['halloween-ii']],
+ ['it-logo','IT · Pennywise','terror',['pennywise']],
+ ['it-sombra','IT · Don’t Die Wondering','terror',['dont-die-wondering']],
+ ['sudadera-batman','Sudadera Absolute Batman','abrigo',['sudadera-batman-b','sudadera-batman-2'],6],
+ ['chamarra-venom','Chamarra varsity Venom','abrigo',['chamarra-venom-b'],8],
+ ['kane','Kane','lucha',['wwe-firma']],
+ ['penta','Penta','lucha',['estrella']],
+ ['luchadores','Luchadores','lucha',['dia-de-muertos']],
+ ['luchador-verde','Luchador verde','lucha',['wwe-flamas']],
+ ['mascara-colores','Máscara tricolor','lucha',['wwe-logo']],
+ ['leatherface','Leatherface','terror',['texas-chainsaw']],
+ ['logo-gotico','Logo gótico','otras',['alien-rosa']],
+ ['wolves-escudo','Wolves','otras',['wolves']],
+].map(([id,n,f,back=[],extra=0])=>{
+ const cap='cr-'+id;
+ return{id,n,f,cap,extra,v:VIDS.includes(id)?'vid/'+id+'.mp4':'',pr:'img/prenda/top-'+cap+'.webp',back:back.map(b=>'img/prenda/top-cr-'+b+'.webp'),m:'img/civil/'+id+'.webp'};
+});
+const stk=c=>{const t=(window.STOCK||{})[c.id];return t&&Object.keys(t).length?t:null};
+function szText(c){const t=stk(c);if(!t)return 'Tallas por confirmar';const a=SIZES.filter(z=>t[z]>0);return a.length?a.join(' · '):'Agotado'}
+const CATN={terror:'Terror',lucha:'Lucha',scifi:'Alien y Predator',abrigo:'Abrigo',otras:'Otras'};
+const ALLTOPS=[...TOPS,...CIVIL.filter(c=>!TOPS.some(t=>t.id===c.cap)).map(c=>({id:c.cap,n:c.n,b:'Civil Régime'}))];
+const state={top:'alien-negra',bot:'cargo-deslavado'};
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* logo inline (para que herede color) */
+fetch('img/logo-s.svg').then(r=>r.text()).then(t=>{
+  const d=t.match(/ d="([^"]+)"/)[1];
+  document.querySelector('#logo').innerHTML=`<path fill="currentColor" fill-rule="evenodd" d="${d}"/>`;
+});
+
+/* precarga capas */
+[...TOPS.map(t=>'img/capa/top-'+t.id+'.webp'),...BOTS.map(b=>'img/capa/bot-'+b.id+'.webp')].forEach(s=>{const i=new Image();i.src=s});
+
+/* ---- Logo difuminado de fondo al bajar ---- */
+(()=>{const b=$('#bglogo');const f=()=>{const p=Math.min(1,scrollY/(innerHeight*.8));b.style.opacity=(p*.07).toFixed(3)};f();addEventListener('scroll',f,{passive:true})})();
+
+/* ---- Rejilla que se ilumina ---- */
+(()=>{
+ const c=$('#grid'),x=c.getContext('2d');const S=22;let W,H,lit=new Map(),mx=-999,my=-999;
+ function size(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px'}
+ size();addEventListener('resize',size);
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const k=Math.floor(mx/S)+','+Math.floor(my/S);lit.set(k,1)});
+ function draw(){
+  const d=devicePixelRatio,s=S*d;x.clearRect(0,0,W,H);
+  x.strokeStyle='rgba(236,235,230,.045)';x.lineWidth=1;x.beginPath();
+  for(let i=0;i<W;i+=s){x.moveTo(i+.5,0);x.lineTo(i+.5,H)}for(let j=0;j<H;j+=s){x.moveTo(0,j+.5);x.lineTo(W,j+.5)}x.stroke();
+  for(const [k,v] of lit){const [a,b]=k.split(',').map(Number);x.fillStyle=`rgba(236,235,230,${v*.14})`;x.fillRect(a*s+1,b*s+1,s-2,s-2);x.strokeStyle=`rgba(236,235,230,${v*.35})`;x.strokeRect(a*s+1.5,b*s+1.5,s-3,s-3);const nv=v-.025;nv<=0?lit.delete(k):lit.set(k,nv)}
+  requestAnimationFrame(draw)}
+ if(!reduce)draw();else{draw();}
+})();
+
+/* ---- Texto que se descifra ---- */
+const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/<>*+=';
+function scramble(el){
+ if(reduce||el.dataset.done)return;el.dataset.done=1;
+ const nodes=[];const walk=n=>{n.childNodes.forEach(c=>{c.nodeType===3?nodes.push([c,c.textContent]):walk(c)})};walk(el);
+ let f=0;const total=22;
+ (function tick(){f++;nodes.forEach(([n,t])=>{n.textContent=[...t].map((ch,i)=>{if(ch===' '||ch==='\n')return ch;const r=i/t.length;return f/total>r?ch:GL[(Math.random()*GL.length)|0]}).join('')});if(f<=total)requestAnimationFrame(tick);else nodes.forEach(([n,t])=>n.textContent=t)})();
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');if(e.target.hasAttribute('data-scramble'))scramble(e.target);e.target.querySelectorAll?.('[data-scramble]').forEach(scramble);if(e.target.dataset.count)count(e.target);io.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('[data-enter],[data-scramble],[data-count]').forEach(e=>io.observe(e));
+document.querySelectorAll('.brand-row .b').forEach(b=>b.addEventListener('mouseenter',()=>{delete b.dataset.done;scramble(b)}));
+function count(el){const to=parseFloat(el.dataset.count),dec=String(el.dataset.count).includes('.')?1:0,suf=el.dataset.suf||'';let t0;
+ const step=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-p,3);el.innerHTML=(to*e).toFixed(dec)+'<small>'+suf.trim()+'</small>';if(p<1)requestAnimationFrame(step)};reduce?el.innerHTML=to+'<small>'+suf.trim()+'</small>':requestAnimationFrame(step)}
+
+/* ---- Clóset: dos anillos que giran ---- */
+const stage=$('#stage'),pieces=[];
+function mk(list,kind){list.forEach((g,i)=>{const b=document.createElement('button');b.className='piece';b.dataset.kind=kind;b.dataset.id=g.id;b.dataset.n=String(i+1).padStart(2,'0');b.setAttribute('aria-label',(kind==='top'?'Poner arriba: ':'Poner abajo: ')+g.n);b.innerHTML=`<img src="img/prenda/${kind}-${g.id}.webp" alt="" loading="eager">`;b.addEventListener('click',()=>wear(kind,g.id,b));stage.appendChild(b);pieces.push({el:b,kind,i,n:list.length})})}
+mk(TOPS,'top');mk(BOTS,'bot');
+let rot=0,paused=false,last=performance.now();
+function geo(){const w=stage.clientWidth,h=stage.clientHeight;const mob=w<520;return{w,h,cx:w/2,rx:Math.min(w*.47,mob?w*.44:340),ryT:mob?26:44,ryB:mob?22:38,yT:h*.30,yB:h*.70,s:mob?Math.max(74,w*.2):Math.min(130,w*.2)}}
+function layout(){
+ const g=geo();
+ for(const [el,y,ry] of [[$('#ringT'),g.yT,g.ryT],[$('#ringB'),g.yB,g.ryB]]){el.style.width=g.rx*2+'px';el.style.height=ry*2+'px';el.style.top=y+'px'}
+ pieces.forEach(p=>{
+  const dir=p.kind==='top'?1:-1,off=p.kind==='top'?0:Math.PI/p.n;
+  const a=dir*rot+off+p.i*(Math.PI*2/p.n);
+  const z=Math.sin(a);const sc=.62+.38*(z+1)/2;
+  const x=g.cx+Math.cos(a)*g.rx, y=(p.kind==='top'?g.yT:g.yB)+z*(p.kind==='top'?g.ryT:g.ryB);
+  p.el.style.setProperty('--s',g.s+'px');
+  p.el.style.transform=`translate(${x-g.s/2}px,${y-g.s*.66}px) scale(${sc})`;
+  p.el.style.zIndex=z>0?30+Math.round(z*10):Math.round(10+z*8);
+  const front=z>0?Math.max(0,1-Math.abs(Math.cos(a))/.45):0;
+  p.el.style.opacity=((.45+.55*(z+1)/2)*(1-.75*front)).toFixed(2);
+  p.el.style.filter=z<-.2?`blur(${(-z*2.2).toFixed(1)}px)`:'none';
+  p.el.classList.toggle('on',state[p.kind]===p.el.dataset.id);
+ });
+}
+function loop(t){const dt=Math.min(50,t-last);last=t;if(!paused&&!reduce)rot+=dt*.00018;layout();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+$('#pause').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'[ Girar ]':'[ Pausa ]';e.currentTarget.setAttribute('aria-pressed',paused)});
+if(reduce){paused=true}
+
+function info(){
+ const t=ALLTOPS.find(x=>x.id===state.top),b=BOTS.find(x=>x.id===state.bot);
+ $('#nTop').textContent=t.n;$('#bTop').textContent=t.b;$('#nBot').textContent=b.n;$('#bBot').textContent=b.b;
+ const msg=encodeURIComponent(`Hola Soul! Quiero este outfit: ${t.n} + ${b.n}. ¿Tienen mi talla?`);
+ $('#order').href='https://ig.me/m/soulclothing_777?text='+msg;
+}
+info();
+function wear(kind,id,btn){
+ if(state[kind]===id)return;state[kind]=id;
+ const g=geo(),model=$('#model');
+ if(btn&&!reduce){
+  const r=btn.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+  const f=btn.querySelector('img').cloneNode();f.className='fly';f.style.width=r.width+'px';f.style.left=(r.left-sr.left)+'px';f.style.top=(r.top-sr.top)+'px';stage.appendChild(f);
+  const tx=g.cx-(r.left-sr.left)-r.width/2,ty=(kind==='top'?g.h*.36:g.h*.68)-(r.top-sr.top)-r.height/2;
+  requestAnimationFrame(()=>{f.style.transform=`translate(${tx}px,${ty}px) scale(1.6)`;f.style.opacity='0'});
+  setTimeout(()=>f.remove(),750);
+ }
+ setTimeout(()=>{
+  const img=kind==='top'?$('#lTop'):$('#lBot');
+  img.src=`img/capa/${kind}-${id}.webp`;
+  img.classList.remove('in','inb');void img.offsetWidth;img.classList.add(kind==='top'?'in':'inb');
+  const sc=$('#scan'),mh=model.clientHeight,mt=(g.h-mh)/2;
+  if(kind==='top'){sc.style.top=(mt+mh*.12)+'px';sc.style.setProperty('--d',mh*.48+'px')}else{sc.style.top=(mt+mh*.98)+'px';sc.style.setProperty('--d',-mh*.52+'px')}
+  sc.classList.remove('go');void sc.offsetWidth;sc.classList.add('go');
+  const row=kind==='top'?$('#rowTop'):$('#rowBot');row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),900);
+  info();
+ },reduce?0:380);
+}
+$('#shuffle').addEventListener('click',()=>{
+ const t=TOPS.filter(x=>x.id!==state.top),b=BOTS.filter(x=>x.id!==state.bot);
+ wear('top',t[(Math.random()*t.length)|0].id);setTimeout(()=>wear('bot',b[(Math.random()*b.length)|0].id),450);
+});
+
+/* ---- Tarjetas del drop ---- */
+const cards=$('#cards');
+[...TOPS.map(g=>({...g,k:'top'})),...BOTS.map(g=>({...g,k:'bot'}))].forEach((g,i)=>{
+ const a=document.createElement('article');a.className='card';
+ a.innerHTML=`<div class="top"><span>${String(i+1).padStart(2,'0')}</span><button aria-label="Probar ${g.n}">+</button></div><h3>${g.n}</h3><div class="ph"><img src="img/prenda/${g.k}-${g.id}.webp" alt="${g.n}" loading="lazy"></div><div class="tags">${g.tags.map(t=>`<span>${t}</span>`).join('')}</div><a class="try" href="#closet"><span>Probar en el modelo</span><span>→</span></a>`;
+ const go=e=>{e.preventDefault();$('#closet').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>wear(g.k,g.id),500)};
+ a.querySelector('.try').addEventListener('click',go);a.querySelector('.top button').addEventListener('click',go);
+ cards.appendChild(a);
+});
+
+/* ---- Civil Régime: rejilla, ficha y cuestionario de talla ---- */
+const cgrid=$('#cgrid'),pd=$('#pd');let cur=null;
+CIVIL.forEach((c,i)=>{
+ const b=document.createElement('button');b.className='cc';b.dataset.f=c.f;
+ b.setAttribute('aria-label','Ver '+c.n+', '+szText(c));
+ b.innerHTML=`<div class="ph">${c.v?'<span class="vt">▶ Video</span>':''}<img class="m" src="${c.m}" alt="" loading="lazy"><img class="g" src="${c.pr}" alt="" loading="lazy"></div><div class="meta"><b>${String(i+1).padStart(2,'0')} · ${c.n}</b><span>${szText(c)}</span></div>`;
+ b.addEventListener('click',()=>openPd(c));cgrid.appendChild(b);
+});
+document.querySelectorAll('.chip').forEach(ch=>{if(ch.dataset.f&&!CIVIL.some(c=>c.f===ch.dataset.f))ch.remove()});
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+ document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===ch));
+ cgrid.querySelectorAll('.cc').forEach(c=>c.hidden=!!ch.dataset.f&&c.dataset.f!==ch.dataset.f);
+}));
+function show(src){const im=$('#pdImg'),vd=$('#pdVid'),isV=/\.mp4$/.test(src);
+ im.hidden=isV;vd.hidden=!isV;
+ if(isV){vd.poster=cur.m;if(vd.getAttribute('src')!==src)vd.src=src;vd.play().catch(()=>{})}else{vd.pause();im.style.animation='none';void im.offsetWidth;im.style.animation='';im.src=src}
+ $('#pdTh').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===src))}
+let selSz='';
+function dm(){$('#pdOrder').href='https://ig.me/m/soulclothing_777?text='+encodeURIComponent(`Hola Soul! Quiero la pieza Civil Régime "${cur.n}"`+(selSz?` en talla ${selSz}.`:'. ¿Qué tallas tienen?'))}
+function renderSz(){
+ const t=stk(cur),box=$('#pdSz'),note=$('#pdStk');
+ if(!t){box.innerHTML='<span>Talla</span>'+SIZES.map(z=>`<i>${z}</i>`).join('');note.textContent='Tallas por confirmar: pregúntanos por DM.';dm();return}
+ box.innerHTML='<span>Talla</span>'+SIZES.filter(z=>z in t).map(z=>`<button data-z="${z}" aria-pressed="${z===selSz}" ${t[z]>0?'':'disabled'}>${z}</button>`).join('');
+ box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{selSz=b.dataset.z;renderSz()}));
+ const q=selSz?t[selSz]:0;
+ note.textContent=!SIZES.some(z=>t[z]>0)?'Agotado por ahora.':selSz?(q===1?'¡Queda 1!':q<=3?`¡Quedan ${q}!`:'Disponible'):'Elige tu talla.';
+ dm();
+}
+function openPd(c){
+ cur=c;$('#pdName').textContent=c.n;$('#pdCat').textContent=CATN[c.f];
+ const th=$('#pdTh');th.innerHTML='';
+ [...(c.v?[[c.v,'Video']]:[]),[c.m,'Puesta'],[c.pr,'Frente'],...c.back.map((s,i)=>[s,i?'Otra vista':'Espalda'])].forEach(([s,l])=>{
+  const b=document.createElement('button');b.dataset.src=s;b.setAttribute('aria-label',l);b.innerHTML=/\.mp4$/.test(s)?`<img src="${c.m}" alt=""><span class="vb">▶</span>`:`<img src="${s}" alt="">`;b.addEventListener('click',()=>show(s));th.appendChild(b)});
+ show(c.v||c.m);
+ selSz='';renderSz();
+ $('#qz').hidden=true;$('#qzOpen').hidden=false;
+ if(!pd.open)pd.showModal();
+}
+$('#pdX').addEventListener('click',()=>pd.close());
+pd.addEventListener('close',()=>$('#pdVid').pause());
+pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
+$('#pdTry').addEventListener('click',()=>{pd.close();$('#closet').scrollIntoView({behavior:reduce?'auto':'smooth'});setTimeout(()=>wear('top',cur.cap),500)});
+
+/* Cuestionario (adaptado de la guía de tallas tipo mnml, para playera oversize) */
+const ICO={n:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M14 8h12l3 6-3 18H14l-3-18z"/></svg>',
+ p:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M12 8h16l4 6-4 18H12l-4-18z"/></svg>',
+ w:'<svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M10 8h20l5 6-5 18H10L5 14z"/></svg>'};
+const QS=[
+ {k:'cm',t:'¿Cuánto mides?',r:[145,205,172],u:' cm'},
+ {k:'kg',t:'¿Cuánto pesas?',r:[40,140,70],u:' kg'},
+ {k:'pecho',t:'¿Cómo es tu pecho?',o:[['Más estrecho','n',-4],['Promedio','p',0],['Más amplio','w',5]]},
+ {k:'abd',t:'¿Y tu abdomen?',o:[['Plano','n',-2],['Promedio','p',0],['Más redondo','w',4]]},
+ {k:'gusto',t:'¿Cómo te gusta que te quede?',o:[['Al cuerpo','n',6],['Oversize','p',14],['Muy holgada','w',22]]},
+];
+let qa=JSON.parse(localStorage.getItem('soulTalla')||'null')||{},qi=0;
+$('#qzOpen').addEventListener('click',()=>{$('#qzOpen').hidden=true;$('#qz').hidden=false;qi=QS.every(q=>q.k in qa)?QS.length:0;rq()});
+function rq(){
+ const z=$('#qz');
+ if(qi>=QS.length){z.innerHTML=result();z.querySelector('#qzRe').addEventListener('click',()=>{qi=0;rq()});return}
+ const q=QS[qi];
+ let body;
+ if(q.r){const v=qa[q.k]??q.r[2];body=`<div class="num"><input type="range" min="${q.r[0]}" max="${q.r[1]}" value="${v}" aria-label="${q.t}"><output>${v}${q.u}</output></div>`}
+ else body=`<div class="opts">${q.o.map(([l,ic,v])=>`<button aria-pressed="${qa[q.k]===v}" data-v="${v}">${ICO[ic]}${l}</button>`).join('')}</div>`;
+ z.innerHTML=`<div class="st"><span>Guía de talla</span><span>${qi+1} / ${QS.length}</span></div><div class="bar"><i style="width:${(qi+1)/QS.length*100}%"></i></div><h4>${q.t}</h4>${body}<div class="nav2"><button class="lnk" id="qzB" ${qi?'':'hidden'}>← Atrás</button><button class="btn" id="qzN" ${q.r||q.k in qa?'':'disabled'}>Siguiente <span class="ar">→</span></button></div>`;
+ if(q.r){const r=z.querySelector('input'),o=z.querySelector('output');qa[q.k]=+r.value;r.addEventListener('input',()=>{qa[q.k]=+r.value;o.textContent=r.value+q.u})}
+ else z.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{qa[q.k]=+b.dataset.v;qi++;save();rq()}));
+ z.querySelector('#qzN').addEventListener('click',()=>{qi++;save();rq()});
+ z.querySelector('#qzB').addEventListener('click',()=>{qi--;rq()});
+}
+function save(){localStorage.setItem('soulTalla',JSON.stringify(qa))}
+function result(){
+ const pecho=46+.7*qa.kg+.1*(qa.cm-170)+qa.pecho+qa.abd;           // contorno de pecho estimado (cm)
+ const reg=pecho<86?'XS':pecho<94?'S':pecho<102?'M':pecho<110?'L':pecho<118?'XL':'XXL';
+ const t=stk(cur),hol=z=>OVER[z]+cur.extra-pecho,best=z=>Math.abs(hol(z)-qa.gusto);
+ const pick=list=>list.filter(z=>hol(z)>=2).sort((a,b)=>best(a)-best(b))[0];
+ const ideal=pick(SIZES)||'XXL';
+ let v,want='';
+ if(!t)v=`Te recomendamos ${ideal} en esta pieza. Confirma por DM si la hay.`;
+ else if(t[ideal]>0){v=`Te recomendamos ${ideal} y sí hay ✓`;want=ideal}
+ else{const alt=pick(SIZES.filter(z=>t[z]>0));
+  v=alt?`Tu ideal sería ${ideal}, pero está agotada. Te queda ${alt} (${SIZES.indexOf(alt)>SIZES.indexOf(ideal)?'más holgada':'más al cuerpo'}).`:`Tu ideal sería ${ideal} y está agotada. Escríbenos por DM.`;
+  want=alt||''}
+ if(want){selSz=want;setTimeout(renderSz)}
+ return `<div class="st"><span>Tu resultado</span><span>Para esta pieza</span></div><div class="res"><span style="font-size:11px;color:var(--dim)">Tu talla normal</span><span class="big">${reg}</span><div class="ok">${v}</div><small>Cálculo aproximado con medidas estimadas. Si dudas, pídenos las medidas exactas por DM.</small></div><div class="nav2"><button class="lnk" id="qzRe">Cambiar mis respuestas</button></div>`;
+}
+</script>
+</body>
+</html>
