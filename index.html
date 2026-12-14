@@ -305,6 +305,11 @@ dialog.pd::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
 .bmsg{font-size:11px;color:var(--dim);margin:-14px 0 20px;min-height:1.5em}
 .bmsg a{border-bottom:1px solid var(--line2);color:var(--ink)}
 .head .hlogo{width:clamp(240px,34vw,520px)}
+/* el logo grande cambia con la marca escogida: gótico de Civil Régime, escudo Wolves de DarcSport o letrero de YoungLA */
+.head .hlogo.ds{width:clamp(180px,24vw,380px);-webkit-mask-position:left center;mask-position:left center}
+.head .hlogo.yl{width:clamp(260px,46vw,680px)}
+.head .hlogo.swap{animation:hswap .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes hswap{from{opacity:0;filter:blur(10px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
@@ -511,7 +516,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
   <!-- CIVIL RÉGIME -->
   <section class="s wrap" id="civil">
     <div class="head">
-      <h2><span class="sr">Civil Régime</span><span class="lg crm hlogo" id="crLogo" aria-hidden="true"></span></h2>
+      <h2><span class="sr" id="crName">Civil Régime</span><span class="lg crm hlogo" id="crLogo" aria-hidden="true"></span></h2>
       <p data-scramble>Cada pieza flotando, con su frente y espalda. De un vistazo, sin tener que voltearla. Checa tu talla antes de pedir.</p>
     </div>
     <div class="bbar" role="group" aria-label="Marca">
@@ -725,6 +730,7 @@ if(!matchMedia('(hover:hover)').matches&&!reduce){const hbs=[...document.querySe
 const BN={cr:'Civil Régime',ds:'DarcSport',yl:'YoungLA'};
 function pickBrand(k){
  document.querySelectorAll('.bbar button').forEach(b=>{const on=b.dataset.b===k;b.setAttribute('aria-pressed',on);b.querySelector('.lg').classList.toggle('lit',on)});
+ const L=$('#crLogo'),cls={cr:'crm',ds:'ds',yl:'yl'}[k];if(!L.classList.contains(cls)){L.classList.remove('crm','ds','yl','swap');L.classList.add(cls);void L.offsetWidth;L.classList.add('swap');$('#crName').textContent=BN[k]}
  const ok=k==='cr';cgrid.hidden=!ok;document.querySelector('#civil .chips').hidden=!ok;
  $('#bmsg').innerHTML=ok?'':`${BN[k]} llega pronto a la página. Mientras, <a href="https://ig.me/m/soulclothing_777?text=${encodeURIComponent('Hola Soul! ¿Qué tienen de '+BN[k]+'?')}" target="_blank" rel="noopener">pregúntanos por DM →</a>`;
 }
