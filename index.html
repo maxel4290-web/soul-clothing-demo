@@ -292,10 +292,14 @@ dialog.pd::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
 .bbar button:hover{background:rgba(var(--ink-rgb),.04)}
 .bbar button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);box-shadow:0 0 14px rgba(var(--ink-rgb),.9);transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .bbar button[aria-pressed="true"]::after{transform:scaleX(1)}
-.bbar .lg{height:30px;width:100%;-webkit-mask-position:center;mask-position:center}
-.bbar .lg.cr{height:auto;width:min(92%,300px)}
-.bbar .lg.yl{height:auto;width:min(80%,240px)}
-.bbar .lg.ds{height:52px;margin:-10px 0 -4px}
+/* los tres logos con el mismo peso: misma caja de 72px, los letreros al mismo ancho y el escudo de DarcSport alto */
+.bbar button{grid-template-rows:96px auto;min-height:146px;padding:12px 14px 14px}
+.bbar .lg{--c:rgba(var(--ink-rgb),.5);align-self:center;height:auto;-webkit-mask-position:center;mask-position:center}
+.bbar button:hover .lg{--c:rgba(var(--ink-rgb),.85)}
+.bbar .lg.cr{width:min(90%,350px)}
+.bbar .lg.yl{width:min(78%,290px)}
+.bbar .lg.ds{height:96px;width:100%}
+.bbar .lg.lit{--c:var(--ink)}
 .bbar small{font-size:9px;color:var(--dim)}
 .bbar button[aria-pressed="true"] small{color:var(--ink)}
 .bmsg{font-size:11px;color:var(--dim);margin:-14px 0 20px;min-height:1.5em}
@@ -400,6 +404,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
   .hbh{flex-direction:column;align-items:flex-start;gap:6px}
   .hb .lg,.hb .lg.cr,.hb .lg.yl{width:100%}
   .hb cite{font-size:7px}
+  .bbar{grid-template-columns:1fr}
+  .bbar button{grid-template-rows:none;grid-template-columns:1fr auto;justify-items:start;min-height:0;height:68px;padding:8px 16px;border-right:0;border-bottom:1px solid var(--line)}
+  .bbar button:last-child{border-bottom:0}
+  .bbar .lg{-webkit-mask-position:left center;mask-position:left center}
+  .bbar .lg.cr{width:min(100%,230px)}
+  .bbar .lg.yl{width:min(100%,190px)}
+  .bbar .lg.ds{height:52px;width:66px}
+  .bbar small{text-align:right}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
