@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soul Clothing · Streetwear original en CDMX</title>
 <meta name="description" content="Soul Clothing: playeras oversize, sudaderas y cargos de Civil Régime, DarcSport y YoungLA. Arma tu outfit, entregas en CDMX y envíos a todo el mundo.">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#0b0613">
 <link rel="icon" href="img/logo-s.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -407,7 +407,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
 <body>
 <canvas id="grid" aria-hidden="true"></canvas>
 <div id="bglogo" aria-hidden="true"></div>
-<!-- Selector de color: sólo para que el cliente escoja. Borrar cuando elija. -->
+<!-- Selector de color: abre en morado (pedido de Axel, 2026-12-13). Borrar el selector cuando el cliente confirme. -->
 <div id="temas" role="group" aria-label="Color de la página">Color
   <button data-t="" style="background:#050505" aria-label="Negro"><span>Negro</span></button>
   <button data-t="morado" style="background:linear-gradient(135deg,#2a1747,#b49ae6 55%,#2a1747)" aria-label="Morado metálico"><span>Morado metálico</span></button>
@@ -416,7 +416,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
   <button data-t="blanco" style="background:linear-gradient(135deg,#f4f4f2,#bdbdb9)" aria-label="Blanco con gris"><span>Blanco con gris</span></button>
 </div>
 <script>/* tema: ?tema=morado en el enlace, o el último que se escogió */
-(()=>{const T=['morado','verde','grafito','blanco'],q=new URLSearchParams(location.search).get('tema'),t=T.includes(q)?q:(q==='negro'?'':(localStorage.getItem('soulTema')||''));
+(()=>{const T=['morado','verde','grafito','blanco'],q=new URLSearchParams(location.search).get('tema'),t=T.includes(q)?q:(q==='negro'?'':(localStorage.getItem('soulTema')??'morado'));
  const set=t=>{t?document.documentElement.dataset.tema=t:delete document.documentElement.dataset.tema;localStorage.setItem('soulTema',t);
   document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   document.querySelectorAll('#temas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t))};
