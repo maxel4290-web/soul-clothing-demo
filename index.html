@@ -157,6 +157,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:linear-gradient
 .piece{position:absolute;left:0;top:0;width:var(--s,120px);aspect-ratio:3/4;display:grid;place-items:center;will-change:transform}
 .piece img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.6));transition:transform .25s,opacity .26s}
 .piece:hover img{transform:scale(1.08)}
+.piece .pduo{position:relative;width:100%;height:100%;display:block;transition:opacity .26s}
+.piece .pduo img{position:absolute;width:76%;height:70%}
+.piece .pduo .bk{left:0;top:2%;transform:rotate(-3deg)}.piece .pduo .f{right:0;bottom:2%;transform:rotate(2deg)}
+.piece:hover .pduo .bk{transform:translate(-4%,-3%) rotate(-5deg)}.piece:hover .pduo .f{transform:translate(4%,3%) rotate(3deg) scale(1.05)}
 .piece::after{content:attr(data-n);position:absolute;top:-2px;left:-2px;font-size:9px;color:var(--dim)}
 .piece.on::before{content:"";position:absolute;inset:-6px;border:1px solid var(--ink);clip-path:polygon(0 0,22% 0,22% 2px,2px 2px,2px 22%,0 22%,0 0,100% 0,100% 22%,calc(100% - 2px) 22%,calc(100% - 2px) 2px,78% 2px,78% 0,100% 0,100% 100%,78% 100%,78% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 78%,100% 78%,100% 100%,0 100%,0 78%,2px 78%,2px calc(100% - 2px),22% calc(100% - 2px),22% 100%,0 100%)}
 .fly{position:absolute;z-index:60;pointer-events:none;transition:transform .7s cubic-bezier(.6,0,.3,1),opacity .7s}
@@ -606,7 +610,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
       <span style="font-size:11px;color:var(--dim)">Civil Régime · <span id="pdCat"></span></span>
       <h3 id="pdName"></h3>
       <div class="sz" id="pdSz"></div><p class="stk" id="pdStk"></p>
-      <p>Corte oversize. Pieza real del stock: las vistas flotando, el modelo y su video se hicieron con IA a partir de sus fotos reales, para que veas cómo cae.</p>
+      <p>Corte oversize. Pieza real del stock: las vistas flotando y el modelo se hicieron con IA a partir de sus fotos reales, para que veas cómo cae.</p>
       <button class="lnk" id="qzOpen">¿Cuál es mi talla? →</button>
       <div class="qz" id="qz" hidden></div>
       <div class="acts">
@@ -639,7 +643,9 @@ const BOTS=[
 const DEST=[];
 /* Fotos de maniquí invisible (estilo Complex): al tener img/flota/<id>-f.webp y <id>-b.webp, agregar el id aquí y reemplazan al recorte plano. */
 const FLOTA=['alien-gris','aliens-azul','calabaza','chamarra-venom','it-logo','it-sombra','kane','leatherface','logo-gotico','luchador-verde','luchadores','mascara-colores','penta','predator','sudadera-batman','wolves-escudo'];
-const VIDS=['aliens-azul','it-sombra','leatherface','luchadores','sudadera-batman','calabaza','it-logo','kane','logo-gotico','luchador-verde','mascara-colores','penta','wolves-escudo'];
+/* Videos del modelo viejo ocultos (2026-12-14, Axel): se rehacen con el modelo atlético sólo los que pida el cliente.
+   Antes: 'aliens-azul','it-sombra','leatherface','luchadores','sudadera-batman','calabaza','it-logo','kane','logo-gotico','luchador-verde','mascara-colores','penta','wolves-escudo' */
+const VIDS=[];
 const SIZES=['XS','S','M','L','XL','XXL'];
 const OVER={XS:104,S:112,M:118,L:124,XL:130,XXL:136}; /* pecho de la prenda oversize por talla, estimado: pendiente de medidas reales */
 const CIVIL=[
@@ -747,20 +753,23 @@ const enStock=g=>{const c=CIVIL.find(c=>c.cap===g.id);const t=c&&stk(c);return !
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const INV={top:ALLTOPS.filter(enStock),bot:BOTS.filter(enStock)};
 const COLA={};
-function fill(b,kind,g){b.dataset.id=g.id;b.dataset.n=String(INV[kind].indexOf(g)+1).padStart(2,'0');b.setAttribute('aria-label',(kind==='top'?'Poner arriba: ':'Poner abajo: ')+g.n);b.querySelector('img').src=`img/prenda/${kind}-${g.id}.webp`}
+/* Miniatura: si la pieza tiene frente y espalda, las dos juntas (como en la tienda); si no, la foto de producto. */
+const vistas=(kind,g)=>{const c=CIVIL.find(c=>c.cap===g.id);return c&&c.flb?[c.flb,c.fl]:[`img/prenda/${kind}-${g.id}.webp`]};
+function fill(b,kind,g){b.dataset.id=g.id;b.dataset.n=String(INV[kind].indexOf(g)+1).padStart(2,'0');b.setAttribute('aria-label',(kind==='top'?'Poner arriba: ':'Poner abajo: ')+g.n);
+ const v=vistas(kind,g);b.innerHTML=v.length>1?`<span class="pduo"><img class="bk" src="${v[0]}" alt=""><img class="f" src="${v[1]}" alt=""></span>`:`<img alt="" src="${v[0]}">`}
 function mk(kind,slots){
  const first=INV[kind].find(g=>g.id===state[kind]);
  const order=[...(first?[first]:[]),...mix(INV[kind].filter(g=>g!==first))];
  const n=Math.min(slots,order.length);COLA[kind]=order.slice(n);
- order.slice(0,n).forEach((g,i)=>{const b=document.createElement('button');b.className='piece';b.dataset.kind=kind;b.innerHTML='<img alt="" loading="eager">';fill(b,kind,g);
+ order.slice(0,n).forEach((g,i)=>{const b=document.createElement('button');b.className='piece';b.dataset.kind=kind;fill(b,kind,g);
   b.addEventListener('click',()=>wear(kind,b.dataset.id,b));stage.appendChild(b);pieces.push({el:b,kind,i,n,sw:true})});
 }
 function swap(p){
  const q=COLA[p.kind];if(!q.length)return;
  const g=q.shift(),old=INV[p.kind].find(x=>x.id===p.el.dataset.id);if(old)q.push(old);
- const pre=new Image();pre.src=`img/prenda/${p.kind}-${g.id}.webp`;
- const img=p.el.querySelector('img');img.style.opacity=0;
- setTimeout(()=>{fill(p.el,p.kind,g);img.style.opacity=''},260);
+ vistas(p.kind,g).forEach(s=>{const pre=new Image();pre.src=s});
+ p.el.firstElementChild.style.opacity=0;
+ setTimeout(()=>{fill(p.el,p.kind,g);const n=p.el.firstElementChild;n.style.opacity=0;requestAnimationFrame(()=>requestAnimationFrame(()=>n.style.opacity=''))},260);
 }
 mk('top',6);mk('bot',4);
 let rot=0,paused=false,last=performance.now();
@@ -799,7 +808,7 @@ function wear(kind,id,btn){
  const g=geo(),model=$('#model');
  if(btn&&!reduce){
   const r=btn.getBoundingClientRect(),sr=stage.getBoundingClientRect();
-  const f=btn.querySelector('img').cloneNode();f.className='fly';f.style.width=r.width+'px';f.style.left=(r.left-sr.left)+'px';f.style.top=(r.top-sr.top)+'px';stage.appendChild(f);
+  const f=(btn.querySelector('.f')||btn.querySelector('img')).cloneNode();f.className='fly';f.style.width=r.width+'px';f.style.left=(r.left-sr.left)+'px';f.style.top=(r.top-sr.top)+'px';stage.appendChild(f);
   const tx=g.cx-(r.left-sr.left)-r.width/2,ty=(kind==='top'?g.h*.36:g.h*.68)-(r.top-sr.top)-r.height/2;
   requestAnimationFrame(()=>{f.style.transform=`translate(${tx}px,${ty}px) scale(1.6)`;f.style.opacity='0'});
   setTimeout(()=>f.remove(),750);
