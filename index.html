@@ -422,6 +422,32 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
   .bbar .lg.ds{height:52px;width:66px}
   .bbar small{text-align:right}
 }
+/* ---- Menú oculto de marcas (lado izquierdo, 2026-12-16) ---- */
+[hidden]{display:none!important}
+.side{--pw:184px;position:fixed;left:0;top:50%;z-index:60;display:flex;align-items:center;transform:translate(calc(-1*var(--pw)),-50%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.side.open{transform:translate(0,-50%)}
+.side-panel{width:var(--pw);display:grid;gap:12px;padding:16px 18px 16px 14px;background:rgba(var(--bg-rgb),.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-left:0;visibility:hidden;transition:visibility 0s .5s}
+.side.open .side-panel{visibility:visible;transition:none}
+.side-panel>span{font-size:9px;color:var(--dim);letter-spacing:.16em}
+.side-tab{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:34px;padding:16px 8px;background:rgba(var(--bg-rgb),.94);border:1px solid var(--line);border-left:0;color:var(--ink);font-size:10px;letter-spacing:.22em}
+.side-tab span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.side-tab i{font-style:normal;transition:transform .4s}.side.open .side-tab i{transform:rotate(180deg)}
+.sb{position:relative;display:grid;place-items:center;width:100%;height:84px;padding:10px;border:1px solid var(--line);background:var(--panel);overflow:visible;transition:transform .5s cubic-bezier(.3,1.5,.5,1),border-color .3s,box-shadow .3s}
+.sb:hover{transform:translateX(5px)}
+.sb[aria-pressed="true"]{transform:translateX(14px);border-color:rgba(var(--ink-rgb),.55);box-shadow:6px 0 24px rgba(var(--ink-rgb),.12)}
+.sb .lg{--c:rgba(var(--ink-rgb),.5);-webkit-mask-position:center;mask-position:center}
+.sb:hover .lg{--c:rgba(var(--ink-rgb),.85)}
+.sb .lg.crm,.sb .lg.ds{height:62px;width:auto}
+.sb .lg.yl{width:132px}
+.sb.pop .lg{animation:lgpop .75s cubic-bezier(.2,.8,.2,1),shine 2.8s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes lgpop{0%{transform:scale(1)}30%{transform:scale(1.22) rotate(-3deg)}55%{transform:scale(.94) rotate(1deg)}80%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (max-width:720px){
+  .side{--pw:146px}
+  .sb{height:70px}.sb .lg.crm,.sb .lg.ds{height:50px}.sb .lg.yl{width:108px}
+  .side-tab{min-width:30px;padding:14px 6px}
+}
+/* mosaico «Quién las viste»: ahora va debajo de la tienda */
+.s .hbrands{margin-top:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -475,6 +501,17 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
   </nav>
 </header>
 
+<!-- Menú oculto de marcas: una pestaña a la izquierda; al abrirla sólo se ven los logos -->
+<nav class="side" id="side" aria-label="Marcas">
+  <div class="side-panel" id="sidePanel">
+    <span>MARCAS</span>
+    <button class="sb" data-b="cr" aria-pressed="true" aria-label="Civil Régime"><span class="lg crm lit"></span></button>
+    <button class="sb" data-b="ds" aria-pressed="false" aria-label="DarcSport"><span class="lg ds"></span></button>
+    <button class="sb" data-b="yl" aria-pressed="false" aria-label="YoungLA"><span class="lg yl"></span></button>
+  </div>
+  <button class="side-tab" id="sideTab" aria-expanded="false" aria-controls="sidePanel"><i aria-hidden="true">›</i><span>MARCAS</span></button>
+</nav>
+
 <main id="top">
   <!-- HERO: clóset libre -->
   <section class="hero wrap" id="closet" aria-label="Arma tu outfit">
@@ -499,7 +536,29 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
       <span data-scramble>[ Streetwear original · CDMX ]</span>
       <h1 data-scramble>Arma tu outfit pieza por pieza.</h1>
     </div>
-    <!-- Marcas con quienes las visten (idea de passionfit4.com). Fotos libres de Wikimedia Commons, con su crédito. -->
+  </section>
+
+  <!-- CIVIL RÉGIME -->
+  <section class="s wrap" id="civil">
+    <div class="head">
+      <h2><span class="sr" id="crName">Civil Régime</span><span class="lg crm hlogo" id="crLogo" aria-hidden="true"></span></h2>
+      <p data-scramble>Cada pieza flotando, con su frente y espalda. De un vistazo, sin tener que voltearla. Checa tu talla antes de pedir.</p>
+    </div>
+    <p class="bmsg" id="bmsg" aria-live="polite"></p>
+    <div class="chips" role="group" aria-label="Filtrar">
+      <button class="chip" aria-pressed="true" data-f="">Todo</button>
+      <button class="chip" aria-pressed="false" data-f="terror">Terror</button>
+      <button class="chip" aria-pressed="false" data-f="lucha">Lucha</button>
+      <button class="chip" aria-pressed="false" data-f="scifi">Alien y Predator</button>
+      <button class="chip" aria-pressed="false" data-f="abrigo">Sudadera y chamarra</button>
+      <button class="chip" aria-pressed="false" data-f="otras">Otras</button>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+  </section>
+
+  <!-- Marcas con quienes las visten (idea de passionfit4.com). Fotos libres de Wikimedia Commons, con su crédito.
+       2026-12-16: pedido del cliente, va debajo de la tienda; el selector de marca está en el menú oculto de la izquierda. -->
+  <section class="s wrap" id="quien">
     <div class="hbrands" id="marcas" role="group" aria-label="Marcas">
       <div class="hbh"><span>[ 100 % originales ]</span><h2>Quién las viste</h2></div>
       <a class="hb big" href="#civil" data-b="cr"><img src="img/emb/cr-kane.webp" alt="Kane, luchador de WWE" loading="lazy" style="object-position:50% 22%">
@@ -515,29 +574,6 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
         <em>Civil Régime × WWE · Penta</em><span class="lg cr" role="img" aria-label="Civil Régime"></span><small>Ver sus playeras →</small>
         <cite>Foto: grenwail · CC BY 2.0</cite></a>
     </div>
-  </section>
-
-  <!-- CIVIL RÉGIME -->
-  <section class="s wrap" id="civil">
-    <div class="head">
-      <h2><span class="sr" id="crName">Civil Régime</span><span class="lg crm hlogo" id="crLogo" aria-hidden="true"></span></h2>
-      <p data-scramble>Cada pieza flotando, con su frente y espalda. De un vistazo, sin tener que voltearla. Checa tu talla antes de pedir.</p>
-    </div>
-    <div class="bbar" role="group" aria-label="Marca">
-      <button aria-pressed="true" data-b="cr"><span class="lg cr lit"></span><small>16 piezas</small></button>
-      <button aria-pressed="false" data-b="ds"><span class="lg ds"></span><small>DarcSport · próximamente</small></button>
-      <button aria-pressed="false" data-b="yl"><span class="lg yl"></span><small>YoungLA · próximamente</small></button>
-    </div>
-    <p class="bmsg" id="bmsg" aria-live="polite"></p>
-    <div class="chips" role="group" aria-label="Filtrar">
-      <button class="chip" aria-pressed="true" data-f="">Todo</button>
-      <button class="chip" aria-pressed="false" data-f="terror">Terror</button>
-      <button class="chip" aria-pressed="false" data-f="lucha">Lucha</button>
-      <button class="chip" aria-pressed="false" data-f="scifi">Alien y Predator</button>
-      <button class="chip" aria-pressed="false" data-f="abrigo">Sudadera y chamarra</button>
-      <button class="chip" aria-pressed="false" data-f="otras">Otras</button>
-    </div>
-    <div class="cgrid" id="cgrid"></div>
   </section>
 
   <!-- DROP -->
@@ -727,20 +763,30 @@ function addBolt(el){const sv=document.createElementNS('http://www.w3.org/2000/s
  const on=()=>{if(tm||reduce){draw();return}draw();tm=setInterval(draw,70)},off=()=>{clearInterval(tm);tm=0};
  el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',off);el.addEventListener('focus',on);el.addEventListener('blur',off);
  el._zap=ms=>{el.classList.add('zap');on();setTimeout(()=>{el.classList.remove('zap');off()},ms)};
- el.addEventListener('mouseenter',()=>el.querySelector('.lg').classList.add('lit'));el.addEventListener('mouseleave',()=>{if(!el.matches('.bbar [aria-pressed=true]'))el.querySelector('.lg').classList.remove('lit')})}
-document.querySelectorAll('.hb,.bbar button').forEach(addBolt);
+ el.addEventListener('mouseenter',()=>el.querySelector('.lg').classList.add('lit'));el.addEventListener('mouseleave',()=>{if(!el.matches('.sb[aria-pressed=true]'))el.querySelector('.lg').classList.remove('lit')})}
+document.querySelectorAll('.hb,.sb').forEach(addBolt);
 document.querySelectorAll('.hb').forEach(h=>h.addEventListener('click',()=>pickBrand(h.dataset.b)));
 if(!matchMedia('(hover:hover)').matches&&!reduce){const hbs=[...document.querySelectorAll('.hb')];let z=0;
  setInterval(()=>{const r=hbs[0].parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;hbs[z++%hbs.length]._zap(900)},1800)}
 /* selector de marca */
 const BN={cr:'Civil Régime',ds:'DarcSport',yl:'YoungLA'};
 function pickBrand(k){
- document.querySelectorAll('.bbar button').forEach(b=>{const on=b.dataset.b===k;b.setAttribute('aria-pressed',on);b.querySelector('.lg').classList.toggle('lit',on)});
+ document.querySelectorAll('.sb').forEach(b=>{const on=b.dataset.b===k;b.setAttribute('aria-pressed',on);b.querySelector('.lg').classList.toggle('lit',on)});
  const L=$('#crLogo'),cls={cr:'crm',ds:'ds',yl:'yl'}[k];if(!L.classList.contains(cls)){L.classList.remove('crm','ds','yl','swap');L.classList.add(cls);void L.offsetWidth;L.classList.add('swap');$('#crName').textContent=BN[k]}
  const ok=k==='cr';cgrid.hidden=!ok;document.querySelector('#civil .chips').hidden=!ok;
  $('#bmsg').innerHTML=ok?'':`${BN[k]} llega pronto a la página. Mientras, <a href="https://ig.me/m/soulclothing_777?text=${encodeURIComponent('Hola Soul! ¿Qué tienen de '+BN[k]+'?')}" target="_blank" rel="noopener">pregúntanos por DM →</a>`;
 }
-document.querySelectorAll('.bbar button').forEach(b=>b.addEventListener('click',()=>pickBrand(b.dataset.b)));
+/* menú oculto de marcas: la pestaña lo abre; al tocar un logo, el logo salta y brilla, se escoge la marca y baja a su tienda */
+const side=$('#side'),sideTab=$('#sideTab');
+function sideOpen(o){side.classList.toggle('open',o);sideTab.setAttribute('aria-expanded',o)}
+sideTab.addEventListener('click',()=>sideOpen(!side.classList.contains('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open')){sideOpen(false);sideTab.focus()}});
+addEventListener('pointerdown',e=>{if(side.classList.contains('open')&&!side.contains(e.target))sideOpen(false)});
+document.querySelectorAll('.sb').forEach(b=>b.addEventListener('click',()=>{
+ b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');b._zap&&b._zap(800);
+ pickBrand(b.dataset.b);
+ setTimeout(()=>{b.classList.remove('pop');sideOpen(false);$('#civil').scrollIntoView({behavior:reduce?'auto':'smooth'})},reduce?0:750);
+}));
 function count(el){const to=parseFloat(el.dataset.count),dec=String(el.dataset.count).includes('.')?1:0,suf=el.dataset.suf||'';let t0;
  const step=ts=>{t0??=ts;const p=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-p,3);el.innerHTML=(to*e).toFixed(dec)+'<small>'+suf.trim()+'</small>';if(p<1)requestAnimationFrame(step)};reduce?el.innerHTML=to+'<small>'+suf.trim()+'</small>':requestAnimationFrame(step)}
 
@@ -860,7 +906,7 @@ document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
  cgrid.querySelectorAll('.cc').forEach(c=>c.hidden=!!ch.dataset.f&&c.dataset.f!==ch.dataset.f);
 }));
 function show(src){const im=$('#pdImg'),vd=$('#pdVid'),du=$('#pdDuo'),isV=/\.mp4$/.test(src),isD=src==='duo';
- im.hidden=isV||isD;vd.hidden=!isV;du.hidden=!isD;
+ im.hidden=isV||isD;vd.hidden=!isV;du.hidden=!isD;if(im.hidden)im.removeAttribute('src');
  if(isD){vd.pause();du.querySelector('.bk').src=cur.flb||cur.back[0]||cur.pr;du.querySelector('.f').src=cur.fl||cur.pr;du.style.animation='none';void du.offsetWidth;du.style.animation=''}else
  if(isV){vd.poster=cur.m;if(vd.getAttribute('src')!==src)vd.src=src;vd.play().catch(()=>{})}else{vd.pause();im.style.animation='none';void im.offsetWidth;im.style.animation='';im.src=src;im.classList.toggle('fl2',src!==cur.m)}
  $('#pdTh').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===src))}
