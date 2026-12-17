@@ -314,6 +314,11 @@ dialog.pd::backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(3px)}
 .head .hlogo.yl{width:clamp(260px,46vw,680px)}
 .head .hlogo.swap{animation:hswap .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes hswap{from{opacity:0;filter:blur(10px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+/* marcas sin logo propio (Marvel, Otros): el nombre en letra gruesa, con el mismo brillo al escogerla */
+.lg.tx,.lg.tx.lit{-webkit-mask:none;mask:none;background:none;color:var(--c,rgba(var(--ink-rgb),.5));font-weight:800;letter-spacing:.08em;line-height:1;text-transform:uppercase;white-space:nowrap}
+.lg.tx.lit{--c:var(--ink);text-shadow:0 0 12px rgba(var(--ink-rgb),.55),0 0 30px rgba(var(--ink-rgb),.25)}
+.sb .lg.tx{font-size:22px}
+.head .hlogo.tx{width:auto;font-size:clamp(44px,7.5vw,112px);letter-spacing:.02em}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
@@ -508,6 +513,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
     <button class="sb" data-b="cr" aria-pressed="true" aria-label="Civil Régime"><span class="lg crm lit"></span></button>
     <button class="sb" data-b="ds" aria-pressed="false" aria-label="DarcSport"><span class="lg ds"></span></button>
     <button class="sb" data-b="yl" aria-pressed="false" aria-label="YoungLA"><span class="lg yl"></span></button>
+    <button class="sb" data-b="mv" aria-pressed="false" aria-label="Marvel"><span class="lg tx">Marvel</span></button>
+    <button class="sb" data-b="ot" aria-pressed="false" aria-label="Otros"><span class="lg tx">Otros</span></button>
   </div>
   <button class="side-tab" id="sideTab" aria-expanded="false" aria-controls="sidePanel"><i aria-hidden="true">›</i><span>MARCAS</span></button>
 </nav>
@@ -551,6 +558,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
       <button class="chip" aria-pressed="false" data-f="lucha">Lucha</button>
       <button class="chip" aria-pressed="false" data-f="scifi">Alien y Predator</button>
       <button class="chip" aria-pressed="false" data-f="abrigo">Sudadera y chamarra</button>
+      <button class="chip" aria-pressed="false" data-f="pants">Pants</button>
       <button class="chip" aria-pressed="false" data-f="otras">Otras</button>
     </div>
     <div class="cgrid" id="cgrid"></div>
@@ -562,13 +570,13 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
     <div class="hbrands" id="marcas" role="group" aria-label="Marcas">
       <div class="hbh"><span>[ 100 % originales ]</span><h2>Quién las viste</h2></div>
       <a class="hb big" href="#civil" data-b="cr"><img src="img/emb/cr-kane.webp" alt="Kane, luchador de WWE" loading="lazy" style="object-position:50% 22%">
-        <em>Civil Régime × WWE · Kane</em><span class="lg cr" role="img" aria-label="Civil Régime"></span><small>16 piezas · ver tienda →</small>
+        <em>Civil Régime × WWE · Kane</em><span class="lg cr" role="img" aria-label="Civil Régime"></span><small>22 piezas · ver tienda →</small>
         <cite>Foto: Miguel Discart · CC BY-SA 2.0</cite></a>
       <a class="hb wide" href="#civil" data-b="ds"><img src="img/emb/ds-max-holloway.webp" alt="Max Holloway, peleador de UFC" loading="lazy" style="object-position:62% 12%">
         <em>Atleta DarcSport · Max Holloway</em><span class="lg ds" role="img" aria-label="DarcSport"></span><small>DarcSport · próximamente</small>
         <cite>Foto: Estado Mayor Conjunto de EE. UU. · dominio público</cite></a>
       <a class="hb" href="#civil" data-b="yl"><img src="img/emb/yl-noel-deyzel.webp" alt="Noel Deyzel, fisicoculturista" loading="lazy" style="object-position:50% 20%">
-        <em>Atleta YoungLA · Noel Deyzel</em><span class="lg yl" role="img" aria-label="YoungLA"></span><small>YoungLA · próximamente</small>
+        <em>Atleta YoungLA · Noel Deyzel</em><span class="lg yl" role="img" aria-label="YoungLA"></span><small>4 piezas · ver tienda →</small>
         <cite>Foto: Messengerman123 · CC BY 4.0</cite></a>
       <a class="hb" href="#civil" data-b="cr"><img src="img/emb/cr-penta.webp" alt="Penta, luchador" loading="lazy" style="object-position:50% 30%">
         <em>Civil Régime × WWE · Penta</em><span class="lg cr" role="img" aria-label="Civil Régime"></span><small>Ver sus playeras →</small>
@@ -643,10 +651,10 @@ footer{border-top:1px solid var(--line);padding:56px 0 36px}
     </div>
     <div class="pd-side">
       <button class="pd-x" id="pdX" aria-label="Cerrar">[ Cerrar ]</button>
-      <span style="font-size:11px;color:var(--dim)">Civil Régime · <span id="pdCat"></span></span>
+      <span style="font-size:11px;color:var(--dim)"><span id="pdBrand">Civil Régime</span> · <span id="pdCat"></span></span>
       <h3 id="pdName"></h3>
       <div class="sz" id="pdSz"></div><p class="stk" id="pdStk"></p>
-      <p>Corte oversize. Pieza real del stock: las vistas flotando y el modelo se hicieron con IA a partir de sus fotos reales, para que veas cómo cae.</p>
+      <p id="pdTxt">Corte oversize. Pieza real del stock: las vistas flotando y el modelo se hicieron con IA a partir de sus fotos reales, para que veas cómo cae.</p>
       <button class="lnk" id="qzOpen">¿Cuál es mi talla? →</button>
       <div class="qz" id="qz" hidden></div>
       <div class="acts">
@@ -673,7 +681,7 @@ const BOTS=[
  {id:'jeans-negro',n:'Jeans baggy negro',b:'Mezclilla',tags:['Baggy','Mezclilla']},
  {id:'cargo-camo',n:'Cargo camuflaje',b:'Camo',tags:['Baggy','Camo']},
 ];
-/* Civil Régime. 16 piezas, cada una con frente y espalda confirmados por el cliente (2026-12-10). */
+/* Civil Régime. 16 piezas con modelo, frente y espalda confirmados por el cliente (2026-12-10). Las nuevas del 2026-12-16 van en MAS. */
 /* Todas las tarjetas: frente y espalda en una sola toma. El modelo y su video viven sólo dentro de la ficha.
    Para volver a poner el video del modelo en la tarjeta de alguna pieza, agregar su id aquí. */
 const DEST=[];
@@ -703,11 +711,29 @@ const CIVIL=[
  ['wolves-escudo','Wolves','otras',['wolves']],
 ].map(([id,n,f,back=[],extra=0])=>{
  const cap='cr-'+id;
- return{id,n,f,cap,extra,fl:FLOTA.includes(id)?`img/flota/${id}-f.webp`:'',flb:FLOTA.includes(id)?`img/flota/${id}-b.webp`:'',v:VIDS.includes(id)?'vid/'+id+'.mp4':'',pr:'img/prenda/top-'+cap+'.webp',back:back.map(b=>'img/prenda/top-cr-'+b+'.webp'),m:'img/civil/'+id+'.webp'};
+ return{id,n,f,cap,extra,b:'cr',k:'top',capa:true,fl:FLOTA.includes(id)?`img/flota/${id}-f.webp`:'',flb:FLOTA.includes(id)?`img/flota/${id}-b.webp`:'',v:VIDS.includes(id)?'vid/'+id+'.mp4':'',pr:'img/prenda/top-'+cap+'.webp',back:back.map(b=>'img/prenda/top-cr-'+b+'.webp'),m:'img/civil/'+id+'.webp'};
 });
+/* Piezas nuevas (fotos del cliente, 2026-12-16): sólo frente y espalda flotando (Flow, maniquí invisible).
+   Aún sin modelo ni capa del clóset; si se hacen, ponerles capa:true y m. Marca: cr, yl, mv (Marvel), ot (Otros). */
+const MAS=[
+ ['panther','Black Panther','otras','cr'],
+ ['mysterio','Mysterio','lucha','cr'],
+ ['minnie','Minnie Mouse','otras','cr'],
+ ['arana','Sudadera Spider tie-dye','abrigo','cr'],
+ ['cangrejo','Don Cangrejo','otras','cr'],
+ ['camo','Pants camuflaje','pants','cr','bot'],
+ ['yl-joker','Joker','playera','yl'],
+ ['yl-demon','Sudadera Demon Slayer','anime','yl'],
+ ['yl-luffy','Sudadera Luffy · One Piece','anime','yl'],
+ ['yl-zoro','Sudadera Zoro · One Piece','anime','yl'],
+ ['mv-spiderman','Jersey Spider-Man','jersey','mv'],
+ ['mv-xmen','Sudadera X-Men','sudadera','mv'],
+ ['ot-estrellas','Sudadera estrellas','sudadera','ot'],
+].map(([id,n,f,b,k='top'])=>({id,n,f,b,k,cap:id,extra:0,capa:false,fl:`img/flota/${id}-f.webp`,flb:`img/flota/${id}-b.webp`,v:'',pr:`img/flota/${id}-f.webp`,back:[],m:''}));
+const CAT=[...CIVIL,...MAS];
 const stk=c=>{const t=(window.STOCK||{})[c.id];return t&&Object.keys(t).length?t:null};
 function szText(c){const t=stk(c);if(!t)return 'Tallas por confirmar';const a=SIZES.filter(z=>t[z]>0);return a.length?a.join(' · '):'Agotado'}
-const CATN={terror:'Terror',lucha:'Lucha',scifi:'Alien y Predator',abrigo:'Abrigo',otras:'Otras'};
+const CATN={terror:'Terror',lucha:'Lucha',scifi:'Alien y Predator',abrigo:'Abrigo',otras:'Otras',pants:'Pants',playera:'Playera',anime:'Anime',jersey:'Jersey',sudadera:'Sudadera'};
 const ALLTOPS=[...TOPS,...CIVIL.filter(c=>!TOPS.some(t=>t.id===c.cap)).map(c=>({id:c.cap,n:c.n,b:'Civil Régime'}))];
 const state={top:'alien-negra',bot:'cargo-deslavado'};
 const $=s=>document.querySelector(s);
@@ -769,11 +795,13 @@ document.querySelectorAll('.hb').forEach(h=>h.addEventListener('click',()=>pickB
 if(!matchMedia('(hover:hover)').matches&&!reduce){const hbs=[...document.querySelectorAll('.hb')];let z=0;
  setInterval(()=>{const r=hbs[0].parentNode.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;hbs[z++%hbs.length]._zap(900)},1800)}
 /* selector de marca */
-const BN={cr:'Civil Régime',ds:'DarcSport',yl:'YoungLA'};
+const BN={cr:'Civil Régime',ds:'DarcSport',yl:'YoungLA',mv:'Marvel',ot:'Otros'};
+let brand='cr';
 function pickBrand(k){
  document.querySelectorAll('.sb').forEach(b=>{const on=b.dataset.b===k;b.setAttribute('aria-pressed',on);b.querySelector('.lg').classList.toggle('lit',on)});
- const L=$('#crLogo'),cls={cr:'crm',ds:'ds',yl:'yl'}[k];if(!L.classList.contains(cls)){L.classList.remove('crm','ds','yl','swap');L.classList.add(cls);void L.offsetWidth;L.classList.add('swap');$('#crName').textContent=BN[k]}
- const ok=k==='cr';cgrid.hidden=!ok;document.querySelector('#civil .chips').hidden=!ok;
+ const L=$('#crLogo'),cls={cr:'crm',ds:'ds',yl:'yl',mv:'tx',ot:'tx'}[k];if(L.dataset.b!==k){L.dataset.b=k;L.classList.remove('crm','ds','yl','tx','swap');L.classList.add(cls);L.textContent=cls==='tx'?BN[k]:'';void L.offsetWidth;L.classList.add('swap');$('#crName').textContent=BN[k]}
+ brand=k;const ok=CAT.some(c=>c.b===k);cgrid.hidden=!ok;document.querySelector('#civil .chips').hidden=k!=='cr';
+ document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',!x.dataset.f));filtra('');
  $('#bmsg').innerHTML=ok?'':`${BN[k]} llega pronto a la página. Mientras, <a href="https://ig.me/m/soulclothing_777?text=${encodeURIComponent('Hola Soul! ¿Qué tienen de '+BN[k]+'?')}" target="_blank" rel="noopener">pregúntanos por DM →</a>`;
 }
 /* menú oculto de marcas: la pestaña lo abre; al tocar un logo, el logo salta y brilla, se escoge la marca y baja a su tienda */
@@ -886,12 +914,14 @@ const cards=$('#cards');
 
 /* ---- Civil Régime: rejilla, ficha y cuestionario de talla ---- */
 const cgrid=$('#cgrid'),pd=$('#pd');let cur=null;
-CIVIL.forEach((c,i)=>{
- const b=document.createElement('button');b.className='cc';b.dataset.f=c.f;
+const NUM={};
+CAT.forEach(c=>{
+ const i=NUM[c.b]=(NUM[c.b]||0)+1;
+ const b=document.createElement('button');b.className='cc';b.dataset.f=c.f;b.dataset.b=c.b;b.hidden=c.b!=='cr';
  b.setAttribute('aria-label','Ver '+c.n+', '+szText(c));
  const live=DEST.includes(c.id)&&c.v;if(live)b.classList.add('live');
  const fr=c.fl||c.pr,bk=c.flb||c.back[0]||c.pr;
- b.innerHTML=`<div class="ph">${live?`<span class="vt">▶ En modelo</span><video muted loop playsinline preload="none" poster="${c.m}" data-src="${c.v}"></video>`:`${c.v?'<span class="vt">▶ Video en modelo</span>':''}<div class="duo" style="--d:${-(i%5)*1.1}s"><img class="bk" src="${bk}" alt="" loading="lazy"><img class="f" src="${fr}" alt="" loading="lazy"></div><i class="sh"></i>`}</div><div class="meta"><b>${String(i+1).padStart(2,'0')} · ${c.n}</b><span>${szText(c)}</span></div>`;
+ b.innerHTML=`<div class="ph">${live?`<span class="vt">▶ En modelo</span><video muted loop playsinline preload="none" poster="${c.m}" data-src="${c.v}"></video>`:`${c.v?'<span class="vt">▶ Video en modelo</span>':''}<div class="duo" style="--d:${-((i-1)%5)*1.1}s"><img class="bk" src="${bk}" alt="" loading="lazy"><img class="f" src="${fr}" alt="" loading="lazy"></div><i class="sh"></i>`}</div><div class="meta"><b>${String(i).padStart(2,'0')} · ${c.n}</b><span>${szText(c)}</span></div>`;
  if(!live&&matchMedia('(hover:hover)').matches){const du=b.querySelector('.duo');
   b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();du.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2);du.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2)});
   b.addEventListener('pointerleave',()=>{du.style.removeProperty('--px');du.style.removeProperty('--py')})}
@@ -900,10 +930,11 @@ CIVIL.forEach((c,i)=>{
 /* videos de destacadas: sólo corren cuando se ven */
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.25});
 cgrid.querySelectorAll('video').forEach(v=>vio.observe(v));
-document.querySelectorAll('.chip').forEach(ch=>{if(ch.dataset.f&&!CIVIL.some(c=>c.f===ch.dataset.f))ch.remove()});
+document.querySelectorAll('.chip').forEach(ch=>{if(ch.dataset.f&&!CAT.some(c=>c.b==='cr'&&c.f===ch.dataset.f))ch.remove()});
+function filtra(f){cgrid.querySelectorAll('.cc').forEach(c=>c.hidden=c.dataset.b!==brand||(!!f&&c.dataset.f!==f))}
 document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===ch));
- cgrid.querySelectorAll('.cc').forEach(c=>c.hidden=!!ch.dataset.f&&c.dataset.f!==ch.dataset.f);
+ filtra(ch.dataset.f);
 }));
 function show(src){const im=$('#pdImg'),vd=$('#pdVid'),du=$('#pdDuo'),isV=/\.mp4$/.test(src),isD=src==='duo';
  im.hidden=isV||isD;vd.hidden=!isV;du.hidden=!isD;if(im.hidden)im.removeAttribute('src');
@@ -911,7 +942,7 @@ function show(src){const im=$('#pdImg'),vd=$('#pdVid'),du=$('#pdDuo'),isV=/\.mp4
  if(isV){vd.poster=cur.m;if(vd.getAttribute('src')!==src)vd.src=src;vd.play().catch(()=>{})}else{vd.pause();im.style.animation='none';void im.offsetWidth;im.style.animation='';im.src=src;im.classList.toggle('fl2',src!==cur.m)}
  $('#pdTh').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.src===src))}
 let selSz='';
-function dm(){$('#pdOrder').href='https://ig.me/m/soulclothing_777?text='+encodeURIComponent(`Hola Soul! Quiero la pieza Civil Régime "${cur.n}"`+(selSz?` en talla ${selSz}.`:'. ¿Qué tallas tienen?'))}
+function dm(){$('#pdOrder').href='https://ig.me/m/soulclothing_777?text='+encodeURIComponent(`Hola Soul! Quiero la pieza ${BN[cur.b]} "${cur.n}"`+(selSz?` en talla ${selSz}.`:'. ¿Qué tallas tienen?'))}
 function renderSz(){
  const t=stk(cur),box=$('#pdSz'),note=$('#pdStk');
  if(!t){box.innerHTML='<span>Talla</span>'+SIZES.map(z=>`<i>${z}</i>`).join('');note.textContent='Tallas por confirmar: pregúntanos por DM.';dm();return}
@@ -922,13 +953,15 @@ function renderSz(){
  dm();
 }
 function openPd(c){
- cur=c;$('#pdName').textContent=c.n;$('#pdCat').textContent=CATN[c.f];
+ cur=c;$('#pdName').textContent=c.n;$('#pdCat').textContent=CATN[c.f];$('#pdBrand').textContent=BN[c.b];
+ $('#pdTry').hidden=!c.capa;$('#qzOpen').hidden=c.k!=='top';
+ $('#pdTxt').textContent=c.m?'Corte oversize. Pieza real del stock: las vistas flotando y el modelo se hicieron con IA a partir de sus fotos reales, para que veas cómo cae.':'Pieza real del stock: las vistas flotando se hicieron con IA a partir de sus fotos reales. Pídenos fotos o video por DM.';
  const th=$('#pdTh');th.innerHTML='';
- [['duo','Frente y espalda'],[c.fl||c.pr,'Frente'],...(c.flb?[c.flb,...c.back.slice(1)]:c.back).map((s,i)=>[s,i?'Otra vista':'Espalda']),[c.m,'Puesta'],...(c.v?[[c.v,'Video']]:[])].forEach(([s,l])=>{
+ [['duo','Frente y espalda'],[c.fl||c.pr,'Frente'],...(c.flb?[c.flb,...c.back.slice(1)]:c.back).map((s,i)=>[s,i?'Otra vista':'Espalda']),...(c.m?[[c.m,'Puesta']]:[]),...(c.v?[[c.v,'Video']]:[])].forEach(([s,l])=>{
   const b=document.createElement('button');b.dataset.src=s;b.setAttribute('aria-label',l);b.innerHTML=s==='duo'?`<span class="mini"><img src="${c.flb||c.back[0]||c.pr}" alt=""><img src="${c.fl||c.pr}" alt=""></span>`:/\.mp4$/.test(s)?`<img src="${c.m}" alt=""><span class="vb">▶</span>`:`<img src="${s}" alt="">`;b.addEventListener('click',()=>show(s));th.appendChild(b)});
  show(DEST.includes(c.id)&&c.v?c.v:'duo');
  selSz='';renderSz();
- $('#qz').hidden=true;$('#qzOpen').hidden=false;
+ $('#qz').hidden=true;
  if(!pd.open)pd.showModal();
 }
 $('#pdX').addEventListener('click',()=>pd.close());
